@@ -1,7 +1,6 @@
 import { Icon as MdiIcon } from '@iconify/react/offline';
 import mdi from '@features/fa-admin-pages/components/icons/mdi-common.json';
 import { UserHeadMy } from '@/components';
-import { Im } from '@/types';
 import { MessageOutlined } from '@ant-design/icons';
 import { FaFlexRestLayout } from '@fa/ui';
 import clsx from 'clsx';
@@ -17,10 +16,6 @@ import ImChatUserPanel from './ImChatUserPanel';
  */
 export default function ImChatPanel() {
   const [menu, setMenu] = useState('msg')
-
-  function handleCreateNewSingle(conversation: Im.ImConversation) {
-    setMenu('msg')
-  }
 
   return (
     <div className='fa-im-wx-panel-main fa-flex-row fa-full-content'>
@@ -39,7 +34,7 @@ export default function ImChatPanel() {
 
       <FaFlexRestLayout>
         {menu === 'msg' && <ImChatMsgPanel />}
-        {menu === 'user' && <ImChatUserPanel onCreateNewSingle={handleCreateNewSingle} />}
+        {menu === 'user' && <ImChatUserPanel onCreateNewSingle={() => setMenu('msg')} />}
       </FaFlexRestLayout>
     </div>
   );

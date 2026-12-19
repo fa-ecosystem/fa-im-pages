@@ -17,8 +17,6 @@ import ImChatMsg from './ImChatMsg';
 import { formatMessageSummary } from './message-summary';
 import { appendPendingMessage, failPendingMessage, replacePendingMessage } from './message-state';
 
-const { ImMessageTypeEnum } = ImEnums;
-
 type PendingFile = {
   file: File;
   type: ImEnums.ImMessageTypeEnum;
